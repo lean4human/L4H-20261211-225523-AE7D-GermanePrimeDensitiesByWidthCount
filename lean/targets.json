@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-225523-AE7D-GermanePrimeDensitiesByWidthCount",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each nonnegative integer $n$, determine the relative natural density of primes $r$ with exactly $n$ widths. Prove the following values.\n\n$$\n\\lim_{x\\to\\infty}\n\\frac{\\#\\{r\\le x : r\\text{ is prime},\\ w(r)=n\\}}{\\pi(x)}\n=\\begin{cases}\n1 & \\text{if }n=0,\\\\\n0 & \\text{if }n\\ge 1.\n\\end{cases}\n$$",
+          "title": "Relative densities by the number of germane prime widths",
+          "value": "The target specifies the density at every width count. A density of one at zero widths means that the primes admitting any width have relative density zero."
+        },
+        "zh": {
+          "statement": "对每个非负整数 $n$，求恰有 $n$ 个宽度的素数 $r$ 在所有素数中的相对自然密度，并证明下列取值。\n\n$$\n\\lim_{x\\to\\infty}\n\\frac{\\#\\{r\\le x : r\\text{ 为素数},\\ w(r)=n\\}}{\\pi(x)}\n=\\begin{cases}\n1 & (n=0),\\\\\n0 & (n\\ge 1).\n\\end{cases}\n$$",
+          "title": "按关联素数宽度个数划分的相对密度",
+          "value": "目标给出每个宽度个数所对应的密度。零个宽度的水平集密度为一，表示具有至少一个宽度的素数在全体素数中的相对密度为零。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Stephen McKean"
+        ],
+        "locator": "Section Five, subsection Two, Definition Five dot Eight and Question Five dot Eleven on page nine. The numerical observation continues on page ten.",
+        "path": "README.md",
+        "prior_credit": "Stephen McKean defined germane primes and posed the question about the densities at each width count.",
+        "revision": "01bd9d6c60908cce44a63924a6867385766c1528",
+        "sha256": "a66b2e608cae4b1631ed6d10f7b949f198af2399dc4a744513fcb075dcd4412c"
+      },
+      "state": "preparing",
+      "target_digest": "8ba3b0667bba40c5bb8ab6c221ba907f1c6a1c42371c70b9cce96b90bf986cc1"
+    }
+  }
 }
