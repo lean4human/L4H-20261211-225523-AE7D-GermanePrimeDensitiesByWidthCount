@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Two belongs to the range at cutoff two and makes the denominator positive from that point onward. At zero and one the prime range is empty and the total real quotient has no effect on the limit.",
+      "clause": "prime-cutoffs",
+      "conclusion": "Cardinality of the prime range, cast to the reals for division, is the denominator of the relative density specified in the manuscript.",
+      "definitions": "The range ends just before its argument, so increasing the cutoff by one includes exactly the natural numbers up to the cutoff. Filtering by natural primality gives the prime counting function.",
+      "dependencies": "The clause uses Mathlib finite ranges, natural primality and finite cardinality. For real cutoffs, replacing the cutoff by its integer floor gives the identical finite prime set.",
+      "hypotheses": "The displayed density uses cutoffs at least two. Natural cutoffs below two in Lean form a finite initial segment and the tail satisfies this condition.",
+      "nonvacuity": "The prime two ensures a positive denominator at every sufficiently large cutoff. The limit compares a defined proportion among primes on the entire tail.",
+      "quantifiers": "At each natural cutoff the same finite population is used in both counts. Each prime up to and including the cutoff belongs to that population.",
+      "scope_and_credit": "McKean describes frequency per prime on page ten. The frozen manuscript makes the relative natural-density normalization and the inclusive cutoff explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A prime length is at least two, so natural subtraction agrees with ordinary subtraction. The equality then bounds both witnesses by the output and the range admits a witness equal to two.",
+      "clause": "distinct-widths",
+      "conclusion": "For prime outputs the Lean width count is the cardinality of the set of primes to which the output is germane, as requested in Question 5.11.",
+      "definitions": "The inner cardinality is positive exactly when a prime length satisfies the defining equality. The outer filter retains the prime widths with such a witness.",
+      "dependencies": "The range restriction follows from the defining equality with both witnesses at least two. No rate of decay or analytic prime distribution result is used to identify the finite width count.",
+      "hypotheses": "Primality of both witnesses is enforced by the shared finite prime range. The output is prime by the surrounding filter in the density numerator.",
+      "nonvacuity": "The prime two has no width because the smallest possible output is three. The prime three has a width with both witnesses equal to two, illustrating that the quantifiers admit equal witnesses.",
+      "quantifiers": "For each prime output, every prime width is tested for the existence of a prime length. The outer finite set counts each qualifying width only once.",
+      "scope_and_credit": "Definition 5.8 and Question 5.11 are McKean’s. The definition permits all prime widths and lengths, and Question 5.11 groups output primes without fixing either witness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero branch covers prime outputs with no width. The other branch includes every natural level at least one, and a level may be empty without changing the meaning of its limit.",
+      "clause": "all-level-densities",
+      "conclusion": "The target asserts convergence of each prime-relative ratio to one at level zero and zero at every positive level. This supplies the proposed values for the question’s entire range of levels.",
+      "definitions": "The numerator filters the prime population by equality of the distinct width count to the chosen level. Both cardinalities are cast to the reals before taking their quotient.",
+      "dependencies": "The natural and real cutoff limits agree because both counting functions are constant between successive integers. Mathlib supplies the real numbers, neighborhoods and filter limit used to express convergence.",
+      "hypotheses": "The limit uses an unbounded cutoff and no dependency on a fixed width, fixed length, sample size or Bernoulli denominator. The displayed cutoff condition holds eventually.",
+      "nonvacuity": "Every cutoff from two onward has a nonempty denominator. The universal statement includes distinct levels zero and one, so both limit branches impose mathematical obligations.",
+      "quantifiers": "The universal natural parameter covers every nonnegative level individually. At each level the cutoff tends to infinity through the natural numbers.",
+      "scope_and_credit": "Question 5.11 and the observed numerical frequency belong to McKean. The proposed limiting values are the portal’s proof obligation for that open question. The empirical observation motivates the denominator.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "504cadc1deacc67b5ac8676144db62fc8dc048927f9ca402be20c08fd80dcde6",
+  "repository": "lean4human/L4H-20261211-225523-AE7D-GermanePrimeDensitiesByWidthCount",
+  "reviewer_operation": "site-review-mfOk-30BIGeCK0DEt7Z4ZjvxP1TEW3KHMgU3hffjuZo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Definition 5.8 and Question 5.11 on page nine account for all prime witnesses, distinct widths and every nonnegative level. Page ten measures an observed frequency among primes, which supports using the number of primes up to the cutoff as the denominator. The three clauses cover the prime population, the width count and the entire proposed limit formula. The observations at level six are numerical context. The requested values in the frozen target are proof obligations.",
+  "source_digest": "a66b2e608cae4b1631ed6d10f7b949f198af2399dc4a744513fcb075dcd4412c",
+  "target_id": "proposition"
+}

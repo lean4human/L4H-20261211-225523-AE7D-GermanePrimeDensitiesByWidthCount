@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Write $\\pi(x)$ for the number of primes at most $x$. Relative natural density is taken among primes and uses cutoffs $x\\ge 2$.",
+      "id": "prime-cutoffs",
+      "lean_fragment": "  let primesUpTo : ℕ → Finset ℕ := fun x => (Finset.range (x + 1)).filter Nat.Prime",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each prime $r$, let $w(r)$ be the number of distinct primes $p$ for which there exists a prime $q$ with $r=p(q-1)+1$. The prime $p$ is called a width of $r$.",
+      "id": "distinct-widths",
+      "lean_fragment": "  let widthCount : ℕ → ℕ := fun r =>\n    ((primesUpTo r).filter (fun p =>\n      0 < ((primesUpTo r).filter (fun q => r = p * (q - 1) + 1)).card)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each nonnegative integer $n$, determine the relative natural density of primes $r$ with exactly $n$ widths. Prove the following values.\n\n$$\n\\lim_{x\\to\\infty}\n\\frac{\\#\\{r\\le x : r\\text{ is prime},\\ w(r)=n\\}}{\\pi(x)}\n=\\begin{cases}\n1 & \\text{if }n=0,\\\\\n0 & \\text{if }n\\ge 1.\n\\end{cases}\n$$",
+      "id": "all-level-densities",
+      "lean_fragment": "  ∀ n : ℕ,\n    Filter.Tendsto (fun x : ℕ =>\n      (((primesUpTo x).filter (fun r => widthCount r = n)).card : ℝ) /\n        ((primesUpTo x).card : ℝ))\n      Filter.atTop\n      (nhds (if n = 0 then (1 : ℝ) else 0))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-01bd9d6c60908cce44a63924a6867385766c1528",
+  "reading": {
+    "en": {
+      "contribution": "The target specifies a relative natural density for every nonnegative width count. Primes with no widths have proposed density one, and every positive width count has proposed density zero.",
+      "credit": "Stephen McKean introduced germane primes in Toda primes and posed the question about their width counts. He also reported a numerical frequency for primes with six widths.",
+      "motivation": "McKean introduced germane primes while studying primes represented by a prime width and a prime length. He then asked how frequently output primes occur at each number of widths and reported frequencies measured among primes.",
+      "statement": "For each nonnegative integer $n$, determine the relative natural density of primes $r$ with exactly $n$ widths. Prove the following values.\n\n$$\n\\lim_{x\\to\\infty}\n\\frac{\\#\\{r\\le x : r\\text{ is prime},\\ w(r)=n\\}}{\\pi(x)}\n=\\begin{cases}\n1 & \\text{if }n=0,\\\\\n0 & \\text{if }n\\ge 1.\n\\end{cases}\n$$",
+      "title": "Relative densities by the number of germane prime widths"
+    },
+    "zh": {
+      "contribution": "目标明确给出每个非负宽度个数所对应的相对自然密度。待证明的取值是零个宽度时为一，每个正宽度个数时为零。",
+      "credit": "斯蒂芬·麦基恩在《Toda primes》中定义了关联素数，提出关于各个宽度个数的密度问题，并报告了恰有六个宽度的素数的经验频率。",
+      "motivation": "麦基恩研究可由素数宽度和素数长度表示的素数，并询问各个宽度个数在全体素数中的出现频率。原文以每隔若干个素数出现一次的方式报告数值观察。",
+      "statement": "对每个非负整数 $n$，求恰有 $n$ 个宽度的素数 $r$ 在所有素数中的相对自然密度，并证明下列取值。\n\n$$\n\\lim_{x\\to\\infty}\n\\frac{\\#\\{r\\le x : r\\text{ 为素数},\\ w(r)=n\\}}{\\pi(x)}\n=\\begin{cases}\n1 & (n=0),\\\\\n0 & (n\\ge 1).\n\\end{cases}\n$$",
+      "title": "按关联素数宽度个数划分的相对密度"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-225523-AE7D-GermanePrimeDensitiesByWidthCount",
+  "review_scope": {
+    "boundary_cases": "The definition includes the prime two in either witness role and allows equal witnesses. Zero is an allowed level, and the finitely many cutoffs below two leave convergence unchanged.",
+    "correspondence": {
+      "conclusion": "The frozen target gives a real limit for every width count, equal to one at zero widths and zero for any positive width count.",
+      "correspondence": "The paper measures its example frequency among primes. Taking the ratio against all primes up to the same cutoff implements that population, and natural cutoffs suffice by taking integer floors.",
+      "definitions": "A width is a prime for which some prime length yields the output by multiplying the width by one less than the length and adding one. Each such width is counted once.",
+      "hypotheses": "The output, width and length are prime. The same cutoff bounds the numerator and the prime population, with the displayed quotient using cutoffs at least two.",
+      "reviewer": "site-review-mfOk-30BIGeCK0DEt7Z4ZjvxP1TEW3KHMgU3hffjuZo",
+      "scope": "The target covers the full level distribution in Question 5.11. The wavefront questions and the assertions involving Bernoulli denominators concern other quantities.",
+      "source_statement": "McKean asks in Question 5.11 for the density of the prime level set at each nonnegative count of distinct widths."
+    },
+    "dependencies": "The target imports Mathlib for finite sets, primality, cardinality, real arithmetic and limits. It uses the paper’s definition of widths and makes the density normalization explicit.",
+    "domains": "The level and cutoff are natural numbers in Lean, with real ratios. Outputs and witnesses are prime natural numbers and the finite ranges include the endpoint.",
+    "nonvacuity": "At every cutoff at least two the prime population contains two. Both a prime with no width and a prime with a width occur, namely two and three.",
+    "preparer": "site-publication-01bd9d6c60908cce44a63924a6867385766c1528",
+    "reviewer": "site-review-mfOk-30BIGeCK0DEt7Z4ZjvxP1TEW3KHMgU3hffjuZo",
+    "source_sha256": "a66b2e608cae4b1631ed6d10f7b949f198af2399dc4a744513fcb075dcd4412c",
+    "target_digest": "8ba3b0667bba40c5bb8ab6c221ba907f1c6a1c42371c70b9cce96b90bf986cc1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Stephen McKean"
+    ],
+    "locator": "Section Five, subsection Two, Definition Five dot Eight and Question Five dot Eleven on page nine. The numerical observation continues on page ten.",
+    "path": "README.md",
+    "prior_credit": "Stephen McKean defined germane primes and posed the question about the densities at each width count.",
+    "revision": "01bd9d6c60908cce44a63924a6867385766c1528",
+    "sha256": "a66b2e608cae4b1631ed6d10f7b949f198af2399dc4a744513fcb075dcd4412c"
+  },
+  "source_digest": "a66b2e608cae4b1631ed6d10f7b949f198af2399dc4a744513fcb075dcd4412c",
+  "sources": {
+    "README.md": {
+      "sha256": "a66b2e608cae4b1631ed6d10f7b949f198af2399dc4a744513fcb075dcd4412c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let primesUpTo : ℕ → Finset ℕ := fun x => (Finset.range (x + 1)).filter Nat.Prime\n  let widthCount : ℕ → ℕ := fun r =>\n    ((primesUpTo r).filter (fun p =>\n      0 < ((primesUpTo r).filter (fun q => r = p * (q - 1) + 1)).card)).card\n  ∀ n : ℕ,\n    Filter.Tendsto (fun x : ℕ =>\n      (((primesUpTo x).filter (fun r => widthCount r = n)).card : ℝ) /\n        ((primesUpTo x).card : ℝ))\n      Filter.atTop\n      (nhds (if n = 0 then (1 : ℝ) else 0))\n",
+    "state": "preparing",
+    "target_digest": "8ba3b0667bba40c5bb8ab6c221ba907f1c6a1c42371c70b9cce96b90bf986cc1"
+  },
+  "target_id": "proposition"
+}

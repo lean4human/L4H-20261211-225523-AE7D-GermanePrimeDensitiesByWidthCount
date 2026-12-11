@@ -24,6 +24,30 @@
           "value": "目标给出每个宽度个数所对应的密度。零个宽度的水平集密度为一，表示具有至少一个宽度的素数在全体素数中的相对密度为零。"
         }
       },
+      "review": {
+        "boundary_cases": "The definition includes the prime two in either witness role and allows equal witnesses. Zero is an allowed level, and the finitely many cutoffs below two leave convergence unchanged.",
+        "correspondence": {
+          "conclusion": "The frozen target gives a real limit for every width count, equal to one at zero widths and zero for any positive width count.",
+          "correspondence": "The paper measures its example frequency among primes. Taking the ratio against all primes up to the same cutoff implements that population, and natural cutoffs suffice by taking integer floors.",
+          "definitions": "A width is a prime for which some prime length yields the output by multiplying the width by one less than the length and adding one. Each such width is counted once.",
+          "hypotheses": "The output, width and length are prime. The same cutoff bounds the numerator and the prime population, with the displayed quotient using cutoffs at least two.",
+          "reviewer": "site-review-mfOk-30BIGeCK0DEt7Z4ZjvxP1TEW3KHMgU3hffjuZo",
+          "scope": "The target covers the full level distribution in Question 5.11. The wavefront questions and the assertions involving Bernoulli denominators concern other quantities.",
+          "source_statement": "McKean asks in Question 5.11 for the density of the prime level set at each nonnegative count of distinct widths."
+        },
+        "dependencies": "The target imports Mathlib for finite sets, primality, cardinality, real arithmetic and limits. It uses the paper’s definition of widths and makes the density normalization explicit.",
+        "domains": "The level and cutoff are natural numbers in Lean, with real ratios. Outputs and witnesses are prime natural numbers and the finite ranges include the endpoint.",
+        "evidence": {
+          "audit_sha256": "79a096a3062c5e3fae64a5958143f2c69724601ef2a0b08811b15aef07db2753",
+          "owner_pull_request": 1,
+          "proposal_sha256": "504cadc1deacc67b5ac8676144db62fc8dc048927f9ca402be20c08fd80dcde6"
+        },
+        "nonvacuity": "At every cutoff at least two the prime population contains two. Both a prime with no width and a prime with a width occur, namely two and three.",
+        "preparer": "site-publication-01bd9d6c60908cce44a63924a6867385766c1528",
+        "reviewer": "site-review-mfOk-30BIGeCK0DEt7Z4ZjvxP1TEW3KHMgU3hffjuZo",
+        "source_sha256": "a66b2e608cae4b1631ed6d10f7b949f198af2399dc4a744513fcb075dcd4412c",
+        "target_digest": "8ba3b0667bba40c5bb8ab6c221ba907f1c6a1c42371c70b9cce96b90bf986cc1"
+      },
       "source": {
         "authors": [
           "Stephen McKean"
@@ -34,7 +58,7 @@
         "revision": "01bd9d6c60908cce44a63924a6867385766c1528",
         "sha256": "a66b2e608cae4b1631ed6d10f7b949f198af2399dc4a744513fcb075dcd4412c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8ba3b0667bba40c5bb8ab6c221ba907f1c6a1c42371c70b9cce96b90bf986cc1"
     }
   }
